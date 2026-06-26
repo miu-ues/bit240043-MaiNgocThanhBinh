@@ -1,4 +1,3 @@
-# data_loader.py - COPY NGUYÊN FILE NÀY
 import torch
 import torchvision
 import torchvision.transforms as transforms
@@ -10,13 +9,13 @@ def get_data_loaders(batch_size=64, val_split=0.2):
     """
     print("Đang tải và xử lý dữ liệu CIFAR-10...")
     
-    # Transform: Chuyển ảnh sang tensor và chuẩn hóa
+   
     transform = transforms.Compose([
         transforms.ToTensor(),
         transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010))
     ])
     
-    # Tải tập train
+   
     full_train_dataset = torchvision.datasets.CIFAR10(
         root='./data', 
         train=True, 
@@ -24,7 +23,7 @@ def get_data_loaders(batch_size=64, val_split=0.2):
         transform=transform
     )
     
-    # Tải tập test
+   
     test_dataset = torchvision.datasets.CIFAR10(
         root='./data', 
         train=False, 
@@ -32,12 +31,12 @@ def get_data_loaders(batch_size=64, val_split=0.2):
         transform=transform
     )
     
-    # Chia train thành train (80%) và validation (20%)
+   
     val_size = int(len(full_train_dataset) * val_split)
     train_size = len(full_train_dataset) - val_size
     train_dataset, val_dataset = random_split(full_train_dataset, [train_size, val_size])
     
-    # Tạo DataLoader
+   
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
     test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
