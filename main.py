@@ -1,4 +1,4 @@
-# main.py - BẢN ĐẦY ĐỦ
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -33,7 +33,7 @@ def main():
     
     results = []
     
-    # ==================== B1: MÔ HÌNH CƠ SỞ ====================
+   
     print("\n🔵 B1: BASE CNN (SGD, no BatchNorm, no Dropout)")
     print("-"*50)
     
@@ -42,32 +42,32 @@ def main():
     res1 = run_experiment(model1, opt1, NUM_EPOCHS, "Base_CNN_SGD")
     results.append(res1)
     
-    # ==================== B2: MÔ HÌNH CẢI TIẾN ====================
+   
     print("\n🟢 B2: IMPROVED CNN (BatchNorm + Dropout)")
     print("-"*50)
     
-    # 2.1 SGD + Momentum
+   
     print("\n--- 2.1: SGD + Momentum (dropout=0.25) ---")
     model2 = CNN_Improved(dropout_rate=0.25)
     opt2 = optim.SGD(model2.parameters(), lr=0.01, momentum=0.9)
     res2 = run_experiment(model2, opt2, NUM_EPOCHS, "Improved_SGD_Momentum")
     results.append(res2)
     
-    # 2.2 Adam (dropout=0.25)
+   
     print("\n--- 2.2: Adam (dropout=0.25) ---")
     model3 = CNN_Improved(dropout_rate=0.25)
     opt3 = optim.Adam(model3.parameters(), lr=0.001)
     res3 = run_experiment(model3, opt3, NUM_EPOCHS, "Improved_Adam")
     results.append(res3)
     
-    # 2.3 Adam (dropout=0.5)
+  
     print("\n--- 2.3: Adam (dropout=0.5) ---")
     model4 = CNN_Improved(dropout_rate=0.5)
     opt4 = optim.Adam(model4.parameters(), lr=0.001)
     res4 = run_experiment(model4, opt4, NUM_EPOCHS, "Improved_Adam_Dropout05")
     results.append(res4)
     
-    # ==================== B3: BẢNG SO SÁNH ====================
+   
     print("\n\n" + "="*80)
     print("📊 B3: BẢNG SO SÁNH KẾT QUẢ")
     print("="*80)
@@ -81,12 +81,12 @@ def main():
     
     print("="*90)
     
-    # ==================== B4: KẾT LUẬN ====================
+   
     print("\n\n" + "="*80)
     print("🎯 B4: KẾT LUẬN")
     print("="*80)
     
-    # Tìm mô hình tốt nhất
+   
     best = max(results, key=lambda x: x['test_acc'])
     worst = min(results, key=lambda x: x['test_acc'])
     
