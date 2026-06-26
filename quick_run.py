@@ -7,7 +7,7 @@ import torchvision.transforms as transforms
 from torch.utils.data import DataLoader, random_split
 import time
 
-# ==================== DATA ====================
+
 def get_data():
     print("Đang tải dữ liệu...")
     transform = transforms.Compose([
@@ -22,7 +22,7 @@ def get_data():
             DataLoader(val, 64, shuffle=False), 
             DataLoader(test, 64, shuffle=False))
 
-# ==================== MODELS ====================
+
 class CNN_Base(nn.Module):
     def __init__(self):
         super().__init__()
@@ -70,7 +70,7 @@ class CNN_Improved(nn.Module):
         x = self.fc3(x)
         return x
 
-# ==================== TRAIN ====================
+
 def train_model(model, train_loader, val_loader, optimizer, epochs, device, name):
     model.to(device)
     criterion = nn.CrossEntropyLoss()
@@ -118,7 +118,7 @@ def test_model(model, test_loader, device, name):
     print(f"🎯 {name} Test: {acc:.2f}%")
     return acc
 
-# ==================== MAIN ====================
+
 def main():
     EPOCHS = 5
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
